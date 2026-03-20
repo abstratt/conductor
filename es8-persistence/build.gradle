@@ -1,12 +1,12 @@
 plugins {
-    id 'com.github.johnrengelman.shadow' version '7.0.0'
+    id 'com.gradleup.shadow' version '8.3.6' // Upgraded from com.github.johnrengelman.shadow 7.0.0; old version uses removed 'convention' API
     id 'java'
 }
 
 configurations {
     // Prevent shaded dependencies from being published, while keeping them available to tests
     shadow.extendsFrom compileOnly
-    testRuntime.extendsFrom compileOnly
+    testRuntimeOnly.extendsFrom compileOnly // testRuntime removed in Gradle 9; use testRuntimeOnly
 }
 
 // ES8 must not depend on the deprecated High Level REST Client (HLRC).
